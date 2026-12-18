@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseShield — Active Alert &amp; 15s Countdown</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#0B1B3B',
+        'brand-navy-mid': '#1E3A5F',
+        'sos-crimson': '#DC2626',
+        'sos-crimson-bright': '#EF4444',
+        'safe-emerald': '#16A34A',
+        'light-primary': '#0B1B3B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E6EEF8',
+        'light-on-primary-container': '#0B1B3B',
+        'light-secondary': '#1E3A5F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E2EF',
+        'light-on-secondary-container': '#0B1B3B',
+        'light-surface': '#F4F7FB',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#EEF3F9',
+        'light-surface-container-high': '#E2E9F3',
+        'light-on-surface': '#1F2937',
+        'light-on-surface-strong': '#0B1B3B',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#D8E2EF',
+        'light-sos': '#DC2626',
+        'light-on-sos': '#FFFFFF',
+        'light-sos-container': '#FEE2E2',
+        'light-on-sos-container': '#991B1B',
+        'light-safe': '#15803D',
+        'light-on-safe': '#FFFFFF',
+        'light-safe-container': '#DCFCE7',
+        'light-on-safe-container': '#14532D',
+        'light-warning': '#D97706',
+        'light-on-warning': '#2A2A2A',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#78350F',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#070F1F',
+        'dark-primary-container': '#1E3A5F',
+        'dark-on-primary-container': '#F8FAFC',
+        'dark-secondary': '#60A5FA',
+        'dark-on-secondary': '#070F1F',
+        'dark-secondary-container': '#162A4A',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-surface': '#070F1F',
+        'dark-surface-container': '#0F1C33',
+        'dark-surface-container-low': '#0B1528',
+        'dark-surface-container-high': '#162745',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-strong': '#FFFFFF',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#475569',
+        'dark-outline-variant': '#1E3A5F',
+        'dark-sos': '#DC2626',
+        'dark-on-sos': '#FFFFFF',
+        'dark-sos-container': '#450A0A',
+        'dark-on-sos-container': '#FECACA',
+        'dark-safe': '#16A34A',
+        'dark-on-safe': '#052E16',
+        'dark-safe-container': '#052E16',
+        'dark-on-safe-container': '#86EFAC',
+        'dark-warning': '#F59E0B',
+        'dark-on-warning': '#070F1F',
+        'dark-warning-container': '#451A03',
+        'dark-on-warning-container': '#FDE68A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'sos-pulse': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'sos-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sos-pulse': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes sirenPulse {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.6; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    .siren-bar-1 { animation: sirenPulse 0.7s ease-in-out infinite; }
+    .siren-bar-2 { animation: sirenPulse 0.7s ease-in-out 0.15s infinite; }
+    .siren-bar-3 { animation: sirenPulse 0.7s ease-in-out 0.3s infinite; }
+  </style>
+</head>
+<body class="bg-light-sos-container/30 text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface dark:bg-dark-surface border-x border-light-sos/20 dark:border-dark-sos/30 flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Urgent Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-sm flex items-center justify-between gap-gutter-sm bg-light-sos-container/40 dark:bg-dark-sos-container/40 border-b border-light-sos/20 dark:border-dark-sos/30">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../home_protection_dashboard/code.html" aria-label="Return to Home Dashboard" class="w-12 h-12 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-strong dark:text-dark-on-surface-strong inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <!-- COMPONENT: badge-error -->
+        <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-sos dark:bg-dark-sos text-light-on-sos dark:text-dark-on-sos">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">warning</span>
+          <span id="event-badge-text" class="font-label text-label-sm" data-design-text-token="label-sm">Impact Detected — Accident</span>
+        </span>
+      </div>
+
+      <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle dark mode" class="w-12 h-12 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-strong dark:text-dark-on-surface-strong inline-flex items-center justify-center">
+        <span id="theme-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">dark_mode</span>
+      </button>
+    </header>
+
+    <!-- Main Alert Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col justify-between gap-gutter-lg">
+
+      <!-- Countdown Circle + Siren Visualizer -->
+      <section aria-label="Emergency Dispatch Countdown" class="flex flex-col items-center gap-gutter-md">
+        <div class="relative w-48 h-48 flex items-center justify-center">
+          <svg class="w-48 h-48 -rotate-90" viewBox="0 0 180 180" aria-hidden="true">
+            <circle cx="90" cy="90" r="80" fill="none" stroke="currentColor" stroke-width="10" class="text-light-sos-container dark:text-dark-sos-container"></circle>
+            <circle id="countdown-ring" cx="90" cy="90" r="80" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="502.65" stroke-dashoffset="100.53" class="text-light-sos dark:text-sos-crimson-bright transition-all duration-300"></circle>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center gap-gutter-xs">
+            <span id="countdown-seconds" class="font-display text-display-lg text-light-sos dark:text-sos-crimson-bright tabular-nums" data-design-text-token="display-lg-mobile">12s</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">AUTO-DISPATCHING</span>
+          </div>
+        </div>
+
+        <!-- Audible Siren Pulse Indicator -->
+        <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-sos-container dark:bg-dark-sos-container text-light-on-sos-container dark:text-dark-on-sos-container">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">volume_up</span>
+          <div class="flex items-center gap-1 h-4" aria-hidden="true">
+            <span class="w-1 h-3 rounded-full bg-light-sos dark:bg-sos-crimson-bright siren-bar-1"></span>
+            <span class="w-1 h-4 rounded-full bg-light-sos dark:bg-sos-crimson-bright siren-bar-2"></span>
+            <span class="w-1 h-3 rounded-full bg-light-sos dark:bg-sos-crimson-bright siren-bar-3"></span>
+            <span class="w-1 h-4 rounded-full bg-light-sos dark:bg-sos-crimson-bright siren-bar-1"></span>
+          </div>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Siren Beacon Active</span>
+        </div>
+      </section>
+
+      <!-- Cancel / Safe Control -->
+      <section aria-label="Cancel Emergency Alert" class="flex flex-col gap-gutter-sm">
+        <a href="../home_protection_dashboard/code.html" role="button" class="min-h-[56px] w-full px-gutter-xl rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary inline-flex items-center justify-center gap-gutter-sm transition-transform duration-state-change active:scale-[0.98]">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified_user</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">I AM SAFE — CANCEL</span>
+        </a>
+        <p class="font-body text-body-sm text-center text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+          Tap to abort dispatch. No alert will be sent if cancelled before 0s.
+        </p>
+      </section>
+
+      <!-- Live Dispatch Preview -->
+      <section aria-label="Automated Dispatch Recipients" class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-md text-light-on-surface-strong dark:text-dark-on-surface-strong" data-design-text-token="title-md">Live Dispatch Preview</h2>
+          <a href="../live_tracking_responder_map/code.html" class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">View Live Map →</a>
+        </header>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Police Station -->
+          <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary" aria-hidden="true">local_police</span>
+              <div>
+                <p class="font-label text-label-lg text-light-on-surface-strong dark:text-dark-on-surface-strong" data-design-text-token="label-lg">Police Station (15)</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Kohsar PS · 0.8 km away</p>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-safe-container dark:bg-dark-safe-container text-light-on-safe-container dark:text-dark-on-safe-container font-label text-label-sm" data-design-text-token="label-sm">Dispatched</span>
+          </div>
+
+          <!-- Ambulance Services -->
+          <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-sos dark:text-sos-crimson-bright" aria-hidden="true">ambulance</span>
+              <div>
+                <p class="font-label text-label-lg text-light-on-surface-strong dark:text-dark-on-surface-strong" data-design-text-token="label-lg">Rescue 1122 Ambulance</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Medical ID + GPS Payload</p>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Sending SMS</span>
+          </div>
+
+          <!-- Emergency Contacts -->
+          <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary" aria-hidden="true">contacts</span>
+              <div>
+                <p class="font-label text-label-lg text-light-on-surface-strong dark:text-dark-on-surface-strong" data-design-text-token="label-lg">Emergency Contacts (3)</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Amina, Bilal, Dr. Nadia</p>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Pending</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      function applyTheme(mode) {
+        if (mode === 'dark') {
+          root.classList.add('dark');
+          if (themeIcon) themeIcon.textContent = 'light_mode';
+        } else {
+          root.classList.remove('dark');
+          if (themeIcon) themeIcon.textContent = 'dark_mode';
+        }
+      }
+      try {
+        const saved = localStorage.getItem('pulseshield-theme');
+        if (saved) applyTheme(saved);
+      } catch (e) {}
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          const next = root.classList.contains('dark') ? 'light' : 'dark';
+          applyTheme(next);
+          try { localStorage.setItem('pulseshield-theme', next); } catch (e) {}
+        });
+      }
+    })();
+  </script>
+
+
+<script src="../app.js"></script>
+</body></html>
